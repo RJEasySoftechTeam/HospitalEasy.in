@@ -5,6 +5,9 @@ FROM mcr.microsoft.com/dotnet/aspnet:8.0
 WORKDIR /app
 COPY . .
 
+# Linux paths are case-sensitive: some views link "/images/..." but the folder is "Images".
+RUN ln -s Images wwwroot/images
+
 ENV ASPNETCORE_URLS=http://+:8080 \
     ASPNETCORE_ENVIRONMENT=Production \
     ASPNETCORE_FORWARDEDHEADERS_ENABLED=true \
