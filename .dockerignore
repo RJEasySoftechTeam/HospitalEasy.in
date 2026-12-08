@@ -1,0 +1,9 @@
+.git
+.gitignore
+.dockerignore
+Dockerfile
+README.md
+SETUP.md
+web.config
+*.exe
+runtimes/win*
