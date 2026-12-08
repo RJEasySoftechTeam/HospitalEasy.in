@@ -1,0 +1,265 @@
+/* =====================================================================
+   Hospital Easy website theme - brand colours, type and shared pieces.
+   Loaded after Bootstrap in _Layout.cshtml.
+   ===================================================================== */
+:root {
+    --he-primary: #4249a0;        /* indigo from the logo bar */
+    --he-primary-dark: #343a85;
+    --he-accent: #eb6b6b;         /* coral from the logo */
+    --he-soft: #f5f8fc;
+    --he-soft-2: #eef2fb;
+    --he-text: #1f2a44;
+    --he-muted: #66708a;
+    --bs-primary: #4249a0;
+    --bs-primary-rgb: 66, 73, 160;
+    --bs-link-color: #4249a0;
+    --bs-link-color-rgb: 66, 73, 160;
+    --bs-link-hover-color: #eb6b6b;
+    --bs-link-hover-color-rgb: 235, 107, 107;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: var(--he-text);
+    background: var(--he-soft) !important;
+}
+
+h1, h2, h3, h4, h5, .navbar-brand {
+    font-family: 'Poppins', 'Inter', sans-serif;
+    letter-spacing: -0.01em;
+}
+
+.text-primary { color: var(--he-primary) !important; }
+.bg-primary { background-color: var(--he-primary) !important; }
+.text-muted { color: var(--he-muted) !important; }
+
+/* ---------- Buttons ---------- */
+.btn-primary {
+    --bs-btn-bg: var(--he-primary);
+    --bs-btn-border-color: var(--he-primary);
+    --bs-btn-hover-bg: var(--he-primary-dark);
+    --bs-btn-hover-border-color: var(--he-primary-dark);
+    --bs-btn-active-bg: var(--he-primary-dark);
+    --bs-btn-active-border-color: var(--he-primary-dark);
+    --bs-btn-disabled-bg: var(--he-primary);
+    --bs-btn-disabled-border-color: var(--he-primary);
+    border-radius: 30px;
+    font-weight: 600;
+}
+
+.btn-he {
+    background: var(--he-primary);
+    color: #fff;
+    border: 2px solid var(--he-primary);
+    border-radius: 30px;
+    font-weight: 600;
+    padding: 10px 26px;
+    transition: all .25s ease;
+}
+    .btn-he:hover, .btn-he:focus {
+        background: var(--he-primary-dark);
+        border-color: var(--he-primary-dark);
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(66, 73, 160, .25);
+    }
+
+.btn-he-outline {
+    background: transparent;
+    color: var(--he-primary);
+    border: 2px solid var(--he-primary);
+    border-radius: 30px;
+    font-weight: 600;
+    padding: 10px 26px;
+    transition: all .25s ease;
+}
+    .btn-he-outline:hover, .btn-he-outline:focus {
+        background: var(--he-primary);
+        color: #fff;
+    }
+
+/* ---------- Section titles ---------- */
+.he-eyebrow {
+    display: inline-block;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--he-accent);
+    background: rgba(235, 107, 107, .1);
+    padding: 5px 14px;
+    border-radius: 30px;
+    margin-bottom: 12px;
+}
+
+.he-title {
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+}
+    .he-title::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 4px;
+        border-radius: 4px;
+        background: linear-gradient(90deg, var(--he-primary), var(--he-accent));
+    }
+    .he-title.text-start::after { left: 0; transform: none; }
+
+/* ---------- Navbar ---------- */
+.navbar .nav-link.active { color: var(--he-accent) !important; }
+    .navbar .nav-link.active::after { width: 100%; }
+
+/* ---------- Hero ---------- */
+.he-hero-card {
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(31, 42, 68, .08);
+}
+
+.he-check-list { list-style: none; padding: 0; margin: 0; }
+    .he-check-list li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+        font-weight: 500;
+    }
+        .he-check-list li i {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #fff;
+            background: var(--he-primary);
+            flex-shrink: 0;
+        }
+
+/* ---------- Cards ---------- */
+.feature-card, .experience-card, .career-card {
+    border: 1px solid rgba(66, 73, 160, .08) !important;
+    border-radius: 18px !important;
+    background: #fff !important;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+    .feature-card:hover, .experience-card:hover, .career-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 36px rgba(31, 42, 68, .10) !important;
+    }
+
+/* ---------- Packages table ---------- */
+.he-plans {
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(66, 73, 160, .12);
+}
+    .he-plans table { margin-bottom: 0; }
+    .he-plans thead th {
+        background: var(--he-primary) !important;
+        color: #fff !important;
+        border-color: rgba(255, 255, 255, .15) !important;
+        padding: 16px 12px;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+        .he-plans thead th .plan-tag {
+            display: block;
+            font-size: .7rem;
+            font-weight: 500;
+            opacity: .8;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+        }
+        .he-plans thead th.plan-pro { background: var(--he-accent) !important; }
+    .he-plans tbody td:nth-child(2) { text-align: left; font-weight: 500; }
+    .he-plans tbody tr:nth-child(even) td { background: var(--he-soft); }
+    .he-plans tbody td { padding: 11px 12px; }
+
+/* ---------- Contact info cards ---------- */
+.he-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: 0 6px 20px rgba(31, 42, 68, .06);
+    text-decoration: none;
+    color: var(--he-text);
+    transition: transform .25s ease, box-shadow .25s ease;
+    height: 100%;
+}
+    .he-info:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(31, 42, 68, .10); color: var(--he-text); }
+    .he-info .he-info-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        color: #fff;
+        background: var(--he-primary);
+        flex-shrink: 0;
+    }
+    .he-info small { display: block; color: var(--he-muted); font-size: .75rem; }
+    .he-info span { font-weight: 600; font-size: .92rem; word-break: break-word; }
+
+/* ---------- Form ---------- */
+.form-control:focus, .form-select:focus {
+    border-color: var(--he-primary) !important;
+    box-shadow: 0 0 0 .2rem rgba(66, 73, 160, .18) !important;
+}
+
+/* ---------- Footer ---------- */
+.he-footer {
+    background: #fff !important;
+    border-top: 4px solid var(--he-primary) !important;
+}
+    .he-footer h6 {
+        font-family: 'Poppins', sans-serif;
+        color: var(--he-primary);
+        text-transform: uppercase;
+        letter-spacing: .06em;
+        font-size: .85rem;
+        margin-bottom: 14px;
+    }
+    .he-footer a { color: var(--he-text); }
+        .he-footer a:hover { color: var(--he-accent); }
+    .he-footer .he-social a {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--he-soft-2);
+        color: var(--he-primary);
+        transition: all .25s ease;
+    }
+        .he-footer .he-social a:hover { background: var(--he-primary); color: #fff; }
+
+.he-powered {
+    font-size: .9rem;
+    color: var(--he-muted);
+}
+    .he-powered a {
+        font-weight: 700;
+        color: var(--he-primary) !important;
+        text-decoration: none;
+    }
+        .he-powered a:hover { color: var(--he-accent) !important; }
+
+@media (max-width: 767px) {
+    .he-hero-card { border-radius: 18px; }
+    .he-title { font-size: 1.6rem; }
+}
